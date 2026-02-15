@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | VoteNet 2026</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+
+    <div class="signup-card">
+        <h2>Create Account</h2>
+        <form id="signupForm">
+            <input type="email" id="email" placeholder="Voter Email" required>
+            <input type="password" id="password" placeholder="Create Password" required>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+            
+            <div id="errorBox" class="error-msg"></div>
+            
+            <button type="submit" class="btn-modern" id="signup-btn">
+    Create Account
+</button>
+        </form>
+        <p class="login-link">Already have an account? <a href="login.html">Log In</a></p>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        // Use your Firebase config here
+        const firebaseConfig = {
+  apiKey: "AIzaSyCypCykZy3GLNFsxYXp5tyQrFpmv5DyBHw",
+  authDomain: "votingwebsite-6879a.firebaseapp.com",
+  projectId: "votingwebsite-6879a",
+  storageBucket: "votingwebsite-6879a.firebasestorage.app",
+  messagingSenderId: "457846748461",
+  appId: "1:457846748461:web:1b7f83b207d8a968a78fa4",
+  measurementId: "G-WBKHRXQLR3"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const loginForm = document.getElementById('loginForm');
+        const errorBox = document.getElementById('errorBox');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                window.location.href = "index.html";
+            } catch (error) {
+                errorBox.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

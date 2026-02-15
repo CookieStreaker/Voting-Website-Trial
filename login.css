@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.login-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h2 {
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+}
+
+input {
+    width: 100%;
+    padding: 0.8rem;
+    margin: 0.5rem 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+#login-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background: #FFD700; /* Bright Yellow */
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: 800; /* Bold */
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background 0.2s, transform 0.1s;
+}
+
+#login-btn:hover {
+    background: #ffcc00;
+    transform: translateY(-2px);
+}
+
+.error-msg {
+    color: #ef4444;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    display: none;
+}
+
+.back-link {
+    display: block;
+    margin-top: 1.5rem;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+.signup-container {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e2e8f0; /* Subtle separator line */
+}
+
+.signup-container p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 0.75rem;
+}
+
+.btn-signup-outline {
+    display: inline-block;
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--primary); /* Using your primary blue/cyan */
+    color: var(--primary);
+    background: transparent;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+/* The Hover "Fill" Effect */
+.btn-signup-outline:hover {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 210, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-signup-outline:active {
+    transform: translateY(0);
+}
+.signup-inline-container {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px; /* Spacing between text and button */
+}
+
+.signup-inline-container span {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.btn-signup-link {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border: 1.5px solid var(--primary);
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+/* Hover Effect */
+.btn-signup-link:hover {
+    background-color: var(--primary);
+    color: white;
+}

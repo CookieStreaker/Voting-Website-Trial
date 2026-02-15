@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteNet 2026 | Secure Voting</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VOTENET 2026</div>
+        
+        <div class="nav-timer">
+            <span class="timer-label">POLLS CLOSE IN</span>
+            <span id="nav-countdown">00:00:00</span>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn btn-login" onclick="window.location.href='login.html'">Log In</button>
+            <button class="btn btn-logout" id="logoutBtn">Sign Out</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Election 2026 - Vote Now</h1>
+        <p>Your secure portal for digital democracy.</p>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400" class="card-img" alt="Candidate Marcus">
+            <div class="card-body">
+                <span class="party">Unity Party</span>
+                <h2>Marcus Sterling</h2>
+                <p>Focusing on renewable energy and urban tech.</p>
+                <button class="vote-btn" disabled>Log in to Vote</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" class="card-img" alt="Candidate Elena">
+            <div class="card-body">
+                <span class="party">Reform Alliance</span>
+                <h2>Elena Rodriguez</h2>
+                <p>Prioritizing education and social equity.</p>
+                <button class="vote-btn" disabled>Log in to Vote</button>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        // Replace with your actual Firebase config from the console
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        onAuthStateChanged(auth, (user) => {
+            const loginBtn = document.querySelector('.btn-login');
+            const logoutBtn = document.querySelector('.btn-logout');
+            const voteBtns = document.querySelectorAll('.vote-btn');
+
+            if (user) {
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'block';
+                voteBtns.forEach(btn => {
+                    btn.disabled = false;
+                    btn.innerText = "Cast Vote";
+                });
+            } else {
+                loginBtn.style.display = 'block';
+                logoutBtn.style.display = 'none';
+                voteBtns.forEach(btn => {
+                    btn.disabled = true;
+                    btn.innerText = "Log in to Vote";
+                });
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            signOut(auth).then(() => window.location.reload());
+        });
+
+        const targetDate = new Date("December 31, 2026 23:59:59").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById("nav-countdown").innerText = 
+                `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }, 1000);
+    </script>
+</body>
+</html>
